@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alysson Tácito Ferreira — Portfólio</title>
+<meta name="description" content="Analista de Suporte TI, focado em Segurança de Redes, Inteligência Artificial e Automação. Experiência, formação e certificações." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #F3F6F8;
+    --surface: #FFFFFF;
+    --surface-2: #EBF0F3;
+    --border: #D6DFE5;
+    --text: #131B22;
+    --text-dim: #55636D;
+    --text-faint: #8496A2;
+    --accent: #0C8F80;
+    --accent-soft: #E2F4F0;
+    --warm: #B8791B;
+    --warm-soft: #FBF0DE;
+    --danger: #B24444;
+    --shadow: 0 1px 2px rgba(20, 30, 38, 0.06), 0 8px 24px -12px rgba(20, 30, 38, 0.12);
+    --radius: 10px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0A0E13;
+      --surface: #121820;
+      --surface-2: #182029;
+      --border: #26313C;
+      --text: #E7EDF1;
+      --text-dim: #9AAAB6;
+      --text-faint: #64757F;
+      --accent: #3FD8C4;
+      --accent-soft: #16302C;
+      --warm: #F2B84B;
+      --warm-soft: #2E260F;
+      --danger: #E27272;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -16px rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0A0E13;
+    --surface: #121820;
+    --surface-2: #182029;
+    --border: #26313C;
+    --text: #E7EDF1;
+    --text-dim: #9AAAB6;
+    --text-faint: #64757F;
+    --accent: #3FD8C4;
+    --accent-soft: #16302C;
+    --warm: #F2B84B;
+    --warm-soft: #2E260F;
+    --danger: #E27272;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -16px rgba(0, 0, 0, 0.6);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono {
+    font-family: ui-monospace, "Cascadia Code", "Cascadia Mono", "JetBrains Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+  }
+
+  a { color: inherit; }
+
+  ::selection { background: var(--accent-soft); color: var(--text); }
+
+  img, svg, canvas { max-width: 100%; display: block; }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .brand .dim { color: var(--text-faint); }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    padding: 4px 10px 4px 8px;
+    margin-left: 10px;
+  }
+  .status-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent);
+    animation: pulse 2.2s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+    70% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 0%, transparent); }
+    100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+  }
+  nav.links {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.links::-webkit-scrollbar { display: none; }
+  nav.links a {
+    font-size: 0.82rem;
+    text-decoration: none;
+    color: var(--text-dim);
+    white-space: nowrap;
+    padding: 4px 2px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  nav.links a:hover, nav.links a.active { color: var(--text); border-color: var(--accent); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    padding: 56px 0 40px;
+    overflow: hidden;
+  }
+  #netbg {
+    position: absolute;
+    inset: -20px 0 0 0;
+    height: calc(100% + 20px);
+    width: 100%;
+    z-index: 0;
+    opacity: 0.55;
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 16px;
+    height: 1px;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: start;
+  }
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; }
+  }
+
+  h1.name {
+    font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    font-size: clamp(1.9rem, 4.4vw, 2.7rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+    text-wrap: balance;
+  }
+  .role-line {
+    font-size: 1.02rem;
+    color: var(--text-dim);
+    margin: 0 0 20px;
+    text-wrap: balance;
+  }
+  .role-line strong { color: var(--text); font-weight: 600; }
+
+  .about-lead {
+    color: var(--text-dim);
+    max-width: 62ch;
+    margin: 0 0 24px;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: transform 0.12s ease, background 0.15s, border-color 0.15s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--accent); color: #06201C; }
+  .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 0.82rem;
+    color: var(--text-faint);
+  }
+  .meta-strip span { display: inline-flex; align-items: center; gap: 6px; }
+
+  .hero-right { display: flex; flex-direction: column; gap: 16px; }
+  .photo-card {
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    aspect-ratio: 3 / 4;
+    background: var(--surface-2);
+  }
+  .photo-card img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Terminal card */
+  .term {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .term-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border); }
+  .term-title {
+    margin-left: 8px;
+    font-size: 0.72rem;
+    color: var(--text-faint);
+  }
+  .term-body {
+    padding: 18px 16px 20px;
+    font-size: 0.86rem;
+    line-height: 1.75;
+  }
+  .term-body .prompt { color: var(--accent); }
+  .term-body .out { color: var(--text-dim); }
+  .term-body .hi { color: var(--text); font-weight: 600; }
+  .cursor {
+    display: inline-block;
+    width: 7px; height: 1em;
+    background: var(--accent);
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .avatar-badge {
+    width: 46px; height: 46px;
+    border-radius: 10px;
+    background: linear-gradient(155deg, var(--accent), var(--warm));
+    display: flex; align-items: center; justify-content: center;
+    font-family: ui-monospace, monospace;
+    font-weight: 700; font-size: 1rem; color: #06201C;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .avatar-badge img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 44px 0; border-top: 1px solid var(--border); }
+  section:first-of-type { border-top: none; }
+  h2.h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0 0 22px;
+    text-wrap: balance;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+
+  .top-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .pill {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+
+  /* Timeline */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+  .tl-item {
+    position: relative;
+    padding: 0 0 32px 28px;
+    border-left: 2px solid var(--border);
+  }
+  .tl-item:last-child { border-color: transparent; padding-bottom: 0; }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -6px; top: 2px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .tl-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 12px;
+    margin-bottom: 4px;
+  }
+  .tl-role { font-size: 1.02rem; font-weight: 700; }
+  .tl-company { color: var(--accent); font-weight: 600; font-size: 0.92rem; }
+  .tl-meta {
+    font-size: 0.78rem;
+    color: var(--text-faint);
+    margin-bottom: 10px;
+  }
+  .tl-list { margin: 0; padding-left: 18px; color: var(--text-dim); font-size: 0.92rem; }
+  .tl-list li { margin-bottom: 4px; }
+  .tl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tl-tags .pill { font-size: 0.72rem; padding: 3px 9px; }
+
+  /* Education */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .edu-grid { grid-template-columns: 1fr; } }
+  .edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+  .edu-card h3 { margin: 0 0 4px; font-size: 0.98rem; }
+  .edu-card .inst { color: var(--accent); font-size: 0.85rem; font-weight: 600; margin-bottom: 2px; }
+  .edu-card .dates { color: var(--text-faint); font-size: 0.78rem; margin-bottom: 8px; }
+  .edu-card p { margin: 0; font-size: 0.85rem; color: var(--text-dim); }
+  .note {
+    font-size: 0.82rem;
+    color: var(--text-faint);
+    margin-top: 16px;
+  }
+  .note a { color: var(--accent); text-decoration: none; }
+  .note a:hover { text-decoration: underline; }
+
+  /* Certifications grid */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 640px) { .cert-grid { grid-template-columns: 1fr; } }
+  .cert-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+  }
+  .cert-icon {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: var(--warm-soft);
+    color: var(--warm);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: ui-monospace, monospace;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .cert-card h3 { font-size: 0.9rem; margin: 0 0 2px; }
+  .cert-card .cert-org { font-size: 0.78rem; color: var(--text-dim); }
+  .cert-card .cert-date { font-size: 0.74rem; color: var(--text-faint); margin-top: 4px; }
+
+  /* Skills */
+  .skill-group { margin-bottom: 20px; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .skill-group h3 {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-faint);
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Contact / footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 44px 0 40px;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+  @media (max-width: 640px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .contact-list a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.92rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .contact-list a:hover { color: var(--accent); }
+  .foot-note { font-size: 0.78rem; color: var(--text-faint); margin-top: 24px; }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .fade-in.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand mono">alysson<span class="dim">@</span>portfolio<span class="status-pill"><span class="status-dot"></span>disponível</span></div>
+    <nav class="links" id="nav">
+      <a href="#sobre">Sobre</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#formacao">Formação</a>
+      <a href="#certificacoes">Certificações</a>
+      <a href="#skills">Skills</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <canvas id="netbg"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow mono">$ whoami</p>
+        <h1 class="name">Alysson Tácito Ferreira</h1>
+        <p class="role-line"><strong>Analista de Suporte TI</strong> · Segurança de Redes · Inteligência Artificial · Automação</p>
+        <p class="about-lead">Formado em Segurança da Informação, com experiência em suporte técnico: diagnóstico e solução de falhas em hardware, configuração de softwares e suporte a redes. Hoje aprofunda conhecimento em Inteligência Artificial, automação de processos (n8n) e defesa cibernética.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:alyssontacito5@gmail.com">✉ Enviar e-mail</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/alysson-tacito-ferreira-b8802521a/" target="_blank" rel="noopener">in LinkedIn</a>
+          <a class="btn btn-outline" href="https://wa.me/5511995129073" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <div class="meta-strip mono">
+          <span>📍 São Paulo, SP · Brasil</span>
+          <span>Presencial / Híbrido</span>
+          <span>500+ conexões</span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="photo-card fade-in">
+          <img src="images/foto-perfil.webp" alt="Retrato de Alysson Tácito Ferreira" />
+        </div>
+        <div class="term fade-in" id="term-card">
+          <div class="term-bar">
+            <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+            <span class="term-title mono">status.sh</span>
+          </div>
+          <div class="term-body mono">
+            <div><span class="prompt">alysson@ti</span><span class="out">:~$</span> cat status</div>
+            <div class="out">&gt; cargo_atual: <span class="hi">Suporte Técnico Jr — Engemon IT</span></div>
+            <div class="out">&gt; foco: <span class="hi">Segurança · IA · Automação</span></div>
+            <div class="out">&gt; formação: <span class="hi">Tecnologia em Defesa Cibernética</span></div>
+            <div class="out">&gt; disponibilidade: <span class="hi">aberto a novas oportunidades</span></div>
+            <div style="margin-top:10px;"><span class="prompt">alysson@ti</span><span class="out">:~$</span><span class="cursor"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="sobre">
+    <p class="eyebrow mono">$ cat sobre.md</p>
+    <h2 class="h2">Sobre</h2>
+    <div class="card fade-in">
+      <p style="margin:0; color:var(--text-dim);">
+        Formado em Segurança da Informação, com experiência comprovada em suporte técnico: diagnóstico e solução de
+        falhas em hardware, configuração e atualização de softwares, suporte a redes e gerenciamento de usuários.
+        Na Engemon IT, colaborou na otimização de processos de TI, buscando manter alta disponibilidade e qualidade
+        no atendimento. Atualmente, amplia seu repertório em Inteligência Artificial, Power BI, automação de
+        fluxos com n8n e defesa cibernética, unindo suporte técnico sólido a uma visão orientada a dados e IA.
+      </p>
+      <div class="top-skills">
+        <span class="pill">Python</span>
+        <span class="pill">SQL</span>
+        <span class="pill">Java</span>
+        <span class="pill">Power BI</span>
+        <span class="pill">Microsoft Excel</span>
+        <span class="pill">Inteligência Artificial</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <p class="eyebrow mono">$ experiencia --timeline</p>
+    <h2 class="h2">Experiência</h2>
+    <div class="timeline">
+      <div class="tl-item fade-in">
+        <div class="tl-head">
+          <span class="tl-role">Suporte Técnico Jr</span>
+          <span class="tl-company">Engemon IT</span>
+        </div>
+        <div class="tl-meta mono">Mai/2025 – Jan/2026 · 9 meses · Barueri–Alphaville, SP · Tempo integral · No local</div>
+        <ul class="tl-list">
+          <li>Diagnóstico e solução de falhas em hardware (computadores, impressoras, periféricos)</li>
+          <li>Instalação, configuração e atualização de softwares</li>
+          <li>Suporte a redes: internet, Wi-Fi, cabeamento e VPN</li>
+        </ul>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="tl-head">
+          <span class="tl-role">Estagiário de TI</span>
+          <span class="tl-company">Cogna Educação</span>
+        </div>
+        <div class="tl-meta mono">Mar/2023 – Jan/2024 · 11 meses · São Paulo, SP · Estágio · Híbrido</div>
+        <ul class="tl-list">
+          <li>Suporte na instalação de softwares e apoio a rotinas de programação</li>
+          <li>Atuação com as linguagens Python e SQL</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="pill">Resolução de problemas</span>
+          <span class="pill">Banco de dados Oracle</span>
+          <span class="pill">+14 competências no LinkedIn</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formacao">
+    <p class="eyebrow mono">$ formacao --list</p>
+    <h2 class="h2">Formação acadêmica</h2>
+    <div class="edu-grid">
+      <div class="edu-card fade-in">
+        <h3>Tecnologia em Defesa Cibernética</h3>
+        <div class="inst">Faculdade Impacta</div>
+        <div class="dates mono">Concluído em Jun/2026 · Colação prevista Set–Out/2026</div>
+        <p>Curso Superior de Tecnologia, com foco em segurança da informação e defesa cibernética.</p>
+      </div>
+      <div class="edu-card fade-in">
+        <h3>Bacharelado, Sistema da Informação</h3>
+        <div class="inst">Impacta Tecnologia</div>
+        <div class="dates mono">Jan/2023 – Dez/2023</div>
+        <p>Tecnologia da informação, Microsoft Office e outras competências.</p>
+      </div>
+      <div class="edu-card fade-in">
+        <h3>Ensino Médio</h3>
+        <div class="inst">Colégio Novo Pátio</div>
+        <div class="dates mono">2020 – 2022</div>
+        <p>Atividades: futebol e trabalho na área de informática.</p>
+      </div>
+      <div class="edu-card fade-in">
+        <h3>Inglês Intermediário</h3>
+        <div class="inst">CNA Idiomas</div>
+        <div class="dates mono">2014 – 2020 · Meio período</div>
+        <p>Curso de língua inglesa, formato presencial.</p>
+      </div>
+    </div>
+    <p class="note">O perfil no LinkedIn lista 6 itens de formação acadêmica no total — <a href="https://www.linkedin.com/in/alysson-tacito-ferreira-b8802521a/" target="_blank" rel="noopener">confira o histórico completo</a>.</p>
+  </section>
+
+  <section id="certificacoes">
+    <p class="eyebrow mono">$ certificacoes --grid</p>
+    <h2 class="h2">Certificações &amp; Cursos</h2>
+    <div class="cert-grid">
+      <div class="cert-card fade-in">
+        <div class="cert-icon">IA</div>
+        <div>
+          <h3>Simplifica Inteligência Artificial Express</h3>
+          <div class="cert-org">Simplifica Treinamentos</div>
+          <div class="cert-date mono">Fev/2026 · 8h</div>
+        </div>
+      </div>
+      <div class="cert-card fade-in">
+        <div class="cert-icon">IA</div>
+        <div>
+          <h3>Imersão Agentes IA</h3>
+          <div class="cert-org">Hashtag Treinamentos</div>
+          <div class="cert-date mono">Fev/2026 · 8h</div>
+        </div>
+      </div>
+      <div class="cert-card fade-in">
+        <div class="cert-icon">IA</div>
+        <div>
+          <h3>Jornada Inteligência Artificial</h3>
+          <div class="cert-org">Hashtag Treinamentos</div>
+          <div class="cert-date mono">Jan/2026 · 8h</div>
+        </div>
+      </div>
+      <div class="cert-card fade-in">
+        <div class="cert-icon">PY</div>
+        <div>
+          <h3>Jornada Python</h3>
+          <div class="cert-org">Hashtag Treinamentos</div>
+          <div class="cert-date mono">Jan/2026</div>
+        </div>
+      </div>
+      <div class="cert-card fade-in">
+        <div class="cert-icon">BI</div>
+        <div>
+          <h3>Simplifica Power BI Express</h3>
+          <div class="cert-org">Simplifica Treinamentos</div>
+          <div class="cert-date mono">Mar/2024 · 10h</div>
+        </div>
+      </div>
+      <div class="cert-card fade-in">
+        <div class="cert-icon">SEC</div>
+        <div>
+          <h3>Advanced SQL Injection &amp; XSS</h3>
+          <div class="cert-org">TryHackMe — trilha de Segurança da Informação</div>
+          <div class="cert-date mono">Prática contínua</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="eyebrow mono">$ skills --group-by categoria</p>
+    <h2 class="h2">Skills &amp; Ferramentas</h2>
+    <div class="card fade-in">
+      <div class="skill-group">
+        <h3>Segurança &amp; Redes</h3>
+        <div class="skill-tags">
+          <span class="pill">Segurança de Redes</span>
+          <span class="pill">Defesa Cibernética</span>
+          <span class="pill">SQL Injection</span>
+          <span class="pill">XSS</span>
+          <span class="pill">Suporte a redes (Wi-Fi / VPN)</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Dados &amp; Linguagens</h3>
+        <div class="skill-tags">
+          <span class="pill">Python</span>
+          <span class="pill">SQL</span>
+          <span class="pill">Java</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">Power BI</span>
+          <span class="pill">Banco de dados Oracle</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>IA &amp; Automação</h3>
+        <div class="skill-tags">
+          <span class="pill">Inteligência Artificial</span>
+          <span class="pill">Gestor de IA</span>
+          <span class="pill">Automação</span>
+          <span class="pill">n8n</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Suporte &amp; Infraestrutura</h3>
+        <div class="skill-tags">
+          <span class="pill">Diagnóstico de Hardware</span>
+          <span class="pill">Infraestrutura de TI</span>
+          <span class="pill">Gerenciamento de Usuários</span>
+          <span class="pill">Resolução de Problemas</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Ferramentas</h3>
+        <div class="skill-tags">
+          <span class="pill">Microsoft Office / Excel</span>
+          <span class="pill">Gamma</span>
+          <span class="pill">IntelliJ IDEA</span>
+          <span class="pill">HubSpot</span>
+          <span class="pill">Replit</span>
+        </div>
+      </div>
+      <p class="note">O LinkedIn lista 39 competências no total, com validações da comunidade — <a href="https://www.linkedin.com/in/alysson-tacito-ferreira-b8802521a/" target="_blank" rel="noopener">veja todas</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contato">
+  <div class="wrap">
+    <p class="eyebrow mono">$ contato --send</p>
+    <div class="contact-grid">
+      <div>
+        <h2 class="h2" style="margin-bottom:8px;">Vamos conversar</h2>
+        <p style="color:var(--text-dim); max-width:48ch; margin:0;">
+          Aberto a novas oportunidades em suporte de TI, segurança da informação, automação e IA — presencial ou híbrido, em São Paulo.
+        </p>
+      </div>
+      <ul class="contact-list">
+        <li><a href="mailto:alyssontacito5@gmail.com">✉ alyssontacito5@gmail.com</a></li>
+        <li><a href="https://wa.me/5511995129073" target="_blank" rel="noopener">📱 +55 11 99512-9073</a></li>
+        <li><a href="https://www.linkedin.com/in/alysson-tacito-ferreira-b8802521a/" target="_blank" rel="noopener">in linkedin.com/in/alysson-tacito-ferreira</a></li>
+        <li><span style="display:inline-flex;align-items:center;gap:8px; color:var(--text-dim); font-size:0.92rem;">📍 São Paulo, SP · Brasil</span></li>
+      </ul>
+    </div>
+    <p class="foot-note">Alysson Tácito Ferreira — Portfólio profissional. Conteúdo baseado no perfil do LinkedIn.</p>
+  </div>
+</footer>
+
+<script>
+  // Nav active state
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+    var sections = links.map(function (l) { return document.querySelector(l.getAttribute('href')); });
+    function onScroll() {
+      var y = window.scrollY + 120;
+      var idx = 0;
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i] && sections[i].offsetTop <= y) idx = i;
+      }
+      links.forEach(function (l, i) { l.classList.toggle('active', i === idx); });
+    }
+    document.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  // Fade-in on scroll
+  (function () {
+    var els = document.querySelectorAll('.fade-in');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+
+  // Network background canvas
+  (function () {
+    var canvas = document.getElementById('netbg');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var pts = [];
+    var N = 46;
+
+    function styleColor() {
+      var s = getComputedStyle(document.documentElement);
+      return s.getPropertyValue('--accent').trim() || '#3FD8C4';
+    }
+
+    function resize() {
+      var host = canvas.parentElement;
+      W = host.offsetWidth;
+      H = host.offsetHeight;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function init() {
+      pts = [];
+      for (var i = 0; i < N; i++) {
+        pts.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: (Math.random() - 0.5) * 0.18
+        });
+      }
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      var accent = styleColor();
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        if (!reduced) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > W) p.vx *= -1;
+          if (p.y < 0 || p.y > H) p.vy *= -1;
+        }
+      }
+      for (var i = 0; i < pts.length; i++) {
+        for (var j = i + 1; j < pts.length; j++) {
+          var a = pts[i], b = pts[j];
+          var dx = a.x - b.x, dy = a.y - b.y;
+          var d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 130) {
+            ctx.globalAlpha = (1 - d / 130) * 0.35;
+            ctx.strokeStyle = accent;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      ctx.globalAlpha = 0.6;
+      ctx.fillStyle = accent;
+      for (var i = 0; i < pts.length; i++) {
+        ctx.beginPath();
+        ctx.arc(pts[i].x, pts[i].y, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (!reduced) requestAnimationFrame(frame);
+    }
+
+    resize();
+    init();
+    frame();
+    window.addEventListener('resize', function () { resize(); init(); if (reduced) frame(); });
+  })();
+</script>
+</body>
+</html>

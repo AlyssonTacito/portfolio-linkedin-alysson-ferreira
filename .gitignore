@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+node_modules/
+.vercel
+
+# Fotos de origem em alta resolução (não usadas pelo site, mantidas só localmente)
+Gemini_Generated_Image_qsm3u7qsm3u7qsm3.png
+Foto-Perfil-Aprimorada.png
